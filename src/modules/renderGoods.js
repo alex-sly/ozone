@@ -1,7 +1,7 @@
 const renderGoods = (goods) => {
   const goodsWrapper = document.querySelector(".goods");
+  goodsWrapper.innerHTML = "";
   goods.forEach((goodsItem) => {
-    goodsWrapper.innerHTML = "";
     goodsWrapper.insertAdjacentHTML(
       "beforeend",
       `
