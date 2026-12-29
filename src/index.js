@@ -1,5 +1,7 @@
 import cart from "./modules/cart";
-import second from "./modules/second";
+import load from "./modules/second";
+import search from "./modules/search";
 
 cart();
-second();
+load();
+search();
