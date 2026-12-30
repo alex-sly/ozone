@@ -9,6 +9,7 @@ const cart = () => {
   const cartSendBtn = cartModal.querySelector(".cart-confirm");
   const goodsWrapper = document.querySelector(".goods");
   const cartWrapper = document.querySelector(".cart-wrapper");
+  const counter = document.querySelector(".counter");
 
   const openCart = () => {
     const cart = localStorage.getItem("cart") ? JSON.parse(localStorage.getItem("cart")) : [];
@@ -36,6 +37,7 @@ const cart = () => {
       });
       cart.push(goodItem);
       localStorage.setItem("cart", JSON.stringify(cart));
+      counter.textContent = cart.length;
     }
   });
   cartWrapper.addEventListener("click", (event) => {
@@ -52,6 +54,7 @@ const cart = () => {
       cartTotal.textContent = cart.reduce((sum, goodItem) => {
         return sum + goodItem.price;
       }, 0);
+      counter.textContent = cart.length;
     }
   });
   cartSendBtn.addEventListener("click", () => {
@@ -60,6 +63,7 @@ const cart = () => {
       localStorage.removeItem("cart");
       renderCart([]);
       cartTotal.textContent = 0;
+      counter.textContent = 0;
     });
   });
 };
